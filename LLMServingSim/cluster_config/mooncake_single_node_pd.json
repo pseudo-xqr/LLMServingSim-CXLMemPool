@@ -1,0 +1,49 @@
+{
+    "_comment": "Mooncake single-node prefill/decode disaggregation. Matches the simplest",
+    "_comment2": "Mooncake deployment (vllm-integration-v1.0.md): one prefill instance and",
+    "_comment3": "one decode instance on the same machine. KV transfer uses LOCAL_MEMCPY",
+    "_comment4": "path (intra-node CPU DRAM, ~256 GB/s) instead of RDMA.",
+    "_comment5": "Scheduling policy: --scheduling-policy mooncake",
+    "num_nodes": 1,
+    "link_bw": 256,
+    "link_latency": 0,
+    "transfer_protocol": "rdma",
+    "nodes": [
+        {
+            "num_instances": 2,
+            "cpu_mem": {
+                "mem_size": 512,
+                "mem_bw": 256,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "_comment": "Prefill instance: processes prompt tokens, produces KV cache",
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "prefill"
+                },
+                {
+                    "_comment": "Decode instance: autoregressively generates output tokens",
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "decode"
+                }
+            ]
+        }
+    ]
+}

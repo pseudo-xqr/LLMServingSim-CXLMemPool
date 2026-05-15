@@ -1,0 +1,86 @@
+{
+    "_comment": "Mooncake 2-node disaggregated cluster. Node 0 runs prefill instances;",
+    "_comment2": "Node 1 runs decode instances. KV cache transfers between nodes are",
+    "_comment3": "modelled using Mooncake's TransferEngine over RDMA (4x200Gbps RoCE,",
+    "_comment4": "effective ~87 GB/s as measured in the Mooncake FAST'25 paper).",
+    "_comment5": "The MooncakeMasterService uses FreeRatioFirst allocation to route",
+    "_comment6": "prefill-complete requests to the decode instance with the most free",
+    "_comment7": "NPU memory, mirroring Mooncake's master_service allocation path.",
+    "_comment8": "Run with: --scheduling-policy mooncake --cluster-config cluster_config/mooncake_disagg_2node.json",
+    "num_nodes": 2,
+    "link_bw": 87,
+    "link_latency": 2000,
+    "transfer_protocol": "rdma",
+    "nodes": [
+        {
+            "_comment": "Node 0 — Prefill pool: ingests requests, runs prefill, ships KV to Node 1",
+            "num_instances": 2,
+            "cpu_mem": {
+                "mem_size": 512,
+                "mem_bw": 256,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "prefill"
+                },
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "prefill"
+                }
+            ]
+        },
+        {
+            "_comment": "Node 1 — Decode pool: receives KV cache via RDMA, runs autoregressive decode",
+            "num_instances": 2,
+            "cpu_mem": {
+                "mem_size": 512,
+                "mem_bw": 256,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "decode"
+                },
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "decode"
+                }
+            ]
+        }
+    ]
+}

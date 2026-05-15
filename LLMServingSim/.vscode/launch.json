@@ -1,0 +1,30 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: Current File with Arguments",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--fp", "16",
+                "--block-size", "16",
+                "--cluster-config", 
+                "cluster_config/ece511/ECE511_multinodes_llama3-8B.json", 
+                "--dataset", "dataset/synth_req1000_prefix_4groups.jsonl",
+                "--scheduling-policy", "mooncake",
+                "--kvcache-balancing-threshold", "1.5",
+                "--mooncake-allocation-strategy", "free_ratio_first",
+                "--max-num-batched-tokens", "0", 
+                "--enable-prefix-caching", "--enable-prefix-sharing", 
+                "--prefix-storage", "CPU", 
+                "--log-level", "INFO", 
+                "--num-req", "100"
+            ]
+        }
+    ]
+}

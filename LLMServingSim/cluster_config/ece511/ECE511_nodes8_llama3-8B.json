@@ -1,0 +1,240 @@
+{
+    "num_nodes": 8,
+    "link_bw": 100,
+    "link_latency": 3000,
+    "transfer_protocol": "rdma",
+    "nodes": [
+        {
+            "num_instances": 1,
+            "cpu_mem": {
+                "mem_size": 512,
+                "mem_bw": 256,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-8B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 40,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 1,
+                    "npu_group": 1,
+                    "pd_type": "prefill",
+                    "placement": {
+                        "default": {
+                            "weights": "npu",
+                            "kv_loc": "npu",
+                            "kv_evict_loc": "cpu"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "num_instances": 1,
+            "cpu_mem": {
+                "mem_size": 512,
+                "mem_bw": 256,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-8B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 40,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 1,
+                    "npu_group": 1,
+                    "pd_type": "prefill",
+                    "placement": {
+                        "default": {
+                            "weights": "npu",
+                            "kv_loc": "npu",
+                            "kv_evict_loc": "cpu"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "num_instances": 1,
+            "cpu_mem": {
+                "mem_size": 512,
+                "mem_bw": 256,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-8B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 40,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 1,
+                    "npu_group": 1,
+                    "pd_type": "prefill",
+                    "placement": {
+                        "default": {
+                            "weights": "npu",
+                            "kv_loc": "npu",
+                            "kv_evict_loc": "cpu"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "num_instances": 1,
+            "cpu_mem": {
+                "mem_size": 512,
+                "mem_bw": 256,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-8B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 40,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 1,
+                    "npu_group": 1,
+                    "pd_type": "prefill",
+                    "placement": {
+                        "default": {
+                            "weights": "npu",
+                            "kv_loc": "npu",
+                            "kv_evict_loc": "cpu"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "num_instances": 1, 
+            "cpu_mem": {
+                "mem_size": 512, 
+                "mem_bw": 256, 
+                "mem_latency": 0
+            }, 
+            "instances":[
+                {
+                    "model_name": "meta-llama/Llama-3.1-8B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 40,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 1,
+                    "npu_group": 1,
+                    "pd_type": "decode",
+                    "placement": {
+                        "default": {
+                            "weights": "npu",
+                            "kv_loc": "npu",
+                            "kv_evict_loc": "cpu"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "num_instances": 1, 
+            "cpu_mem": {
+                "mem_size": 512, 
+                "mem_bw": 256, 
+                "mem_latency": 0
+            }, 
+            "instances":[
+                {
+                    "model_name": "meta-llama/Llama-3.1-8B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 40,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 1,
+                    "npu_group": 1,
+                    "pd_type": "decode",
+                    "placement": {
+                        "default": {
+                            "weights": "npu",
+                            "kv_loc": "npu",
+                            "kv_evict_loc": "cpu"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "num_instances": 1, 
+            "cpu_mem": {
+                "mem_size": 512, 
+                "mem_bw": 256, 
+                "mem_latency": 0
+            }, 
+            "instances":[
+                {
+                    "model_name": "meta-llama/Llama-3.1-8B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 40,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 1,
+                    "npu_group": 1,
+                    "pd_type": "decode",
+                    "placement": {
+                        "default": {
+                            "weights": "npu",
+                            "kv_loc": "npu",
+                            "kv_evict_loc": "cpu"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "num_instances": 1, 
+            "cpu_mem": {
+                "mem_size": 512, 
+                "mem_bw": 256, 
+                "mem_latency": 0
+            }, 
+            "instances":[
+                {
+                    "model_name": "meta-llama/Llama-3.1-8B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 40,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 1,
+                    "npu_group": 1,
+                    "pd_type": "decode",
+                    "placement": {
+                        "default": {
+                            "weights": "npu",
+                            "kv_loc": "npu",
+                            "kv_evict_loc": "cpu"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

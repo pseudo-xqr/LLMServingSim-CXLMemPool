@@ -1,0 +1,195 @@
+name: 'Integration test (Linux)'
+
+on:
+  workflow_run:
+    workflows: ["Build & Test (Linux)"]
+    types:
+      - completed
+
+permissions:
+  statuses: write
+
+jobs:
+  check-paths:
+    runs-on: ubuntu-latest
+    outputs:
+      should-run: ${{ steps.filter.outputs.changed }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Check changed files
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          base: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.pull_requests[0].base.ref || 'main' }}
+          ref: ${{ github.event.workflow_run.head_sha }}
+          filters: |
+            changed:
+              - 'mooncake-*/**'
+              - 'extern/**'
+              - 'CMakeLists.txt'
+              - 'scripts/**'
+              - '.github/workflows/**'
+
+  test-sglang-integration:
+    needs: check-paths
+    if: ${{ github.event.workflow_run.conclusion == 'success' && needs.check-paths.outputs.should-run == 'true' }}
+    runs-on: ubuntu-latest
+    env:
+      tone_user_name: ${{ secrets.TONE_USER_NAME }}
+    steps:
+      - name: trigger T-one test
+        if: ${{ env.tone_user_name != '' }}
+        run: |
+          SHA="${{ github.event.workflow_run.head_sha }}"
+          PR_ID="${{ github.event.workflow_run.pull_requests[0].number }}"
+
+          if [ "${{ github.event.workflow_run.event }}" = "push" ]; then
+            SHA="${{ github.sha }}"
+            PR_ID=""
+          fi
+          echo "PR_ID=${PR_ID}"
+          max_attempts=120
+          attempt=1
+          while [ $attempt -le $max_attempts ]; do
+            echo "Attempt $attempt: Fetching artifact..."
+            if curl -L -fs -o artifact.json -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" https://api.github.com/repos/${{ github.repository }}/actions/artifacts?per_page=100; then
+              artifact_id=""
+              if jq empty artifact.json >/dev/null 2>&1; then
+                artifact_id=$(jq -r ".artifacts[] | select(.name | contains(\"py312\") ) | select(.name | contains(\"mooncake\") ) | select(.name | contains(\"cu130\") | not) | select(.workflow_run.head_sha == \"$SHA\" ) | .id" artifact.json | head -n 1)
+              else
+                echo "Failed to download artifact list. Retrying..."
+              fi
+              if [ -n "$artifact_id" ]; then
+                echo "Successfully fetched expected artifact id $artifact_id"
+                break
+              else
+                echo "Failed to fetch expected artifact. Retrying..."
+                if [ $attempt -lt $max_attempts ]; then
+                  sleep $((attempt * 60 < 600 ? attempt * 60 : 600))
+                fi
+              fi
+            else
+              echo "Failed to fetch artifacts. Retrying..."
+              if [ $attempt -lt $max_attempts ]; then
+                sleep $((attempt * 60))
+              fi
+            fi
+            attempt=$((attempt + 1))
+          done
+          if [ $attempt -gt $max_attempts ]; then
+            echo "Failed to fetch artifacts after $max_attempts attempts"
+            exit 1
+          fi
+
+          ENV_INFO="ARTIFACT_ID=${artifact_id} GIT_REPO=${{ github.repository }}"
+          if [ -n "$PR_ID" ]; then
+            ENV_INFO="${ENV_INFO} PR_ID=${PR_ID}"
+          fi
+          signature="${{ secrets.TONE_USER_NAME }}|${{ secrets.TONE_USER_TOKEN }}|$(python3 -c "import time;print(time.time())")"
+          signature="$(python3 -c "import base64;print(base64.b64encode(\"$signature\".encode('utf-8')).decode('utf-8'))")"
+          curl -s -H 'Content-Type: application/json' -X POST -d "{\"workspace\":\"mooncake_test\",\"project\":\"mooncake-ci\",\"template\":\"mooncake-ci-test\",\"name\":\"mooncake-ci-${SHA}\",\"username\":\"${{ secrets.TONE_USER_NAME }}\",\"env_ifs\":\" \",\"env_info\":\"${ENV_INFO}\",\"signature\":\"$signature\"}" https://tone.openanolis.cn/api/job/create/ > job.json
+          if [ "$(jq .code job.json)" == 200 ]; then
+            echo "job created"
+          else
+            echo "job create failed"
+            exit 1
+          fi
+          job_id=$(jq .data.id job.json)
+          echo "check job status here and remember to cancel it before restart the job !"
+          echo "job_url: https://tone.openanolis.cn/ws/gclfnh19/test_result/${job_id}?tab=4"
+          echo "job_id=${job_id}" >> $GITHUB_ENV
+        shell: bash
+
+      - name: qurey job results
+        if: ${{ env.tone_user_name != '' }}
+        run: |
+          total_time=0
+          max_total_time=2880
+          time=0
+          max_time=240
+
+          while true; do
+            if [ $total_time -gt $max_total_time ]; then
+              echo "Total timeout reached (24 hours)"
+              exit 1
+            fi
+
+            if [ $time -gt $max_time ]; then
+              echo "Current running job timeout reached (720 attempts)"
+              exit 1
+            fi
+
+            signature="${{ secrets.TONE_USER_NAME }}|${{ secrets.TONE_USER_TOKEN }}|$(python3 -c "import time;print(time.time())")"
+            signature="$(python3 -c "import base64;print(base64.b64encode(\"$signature\".encode('utf-8')).decode('utf-8'))")"
+            curl -s -H 'Content-Type: application/json' -X POST -d "{\"username\":\"${{ secrets.TONE_USER_NAME }}\", \"signature\":\"$signature\", \"job_id\": \"${job_id}\"}" https://tone.openanolis.cn/api/job/query/ > job_status.json
+            if ! [ "$(jq .code job_status.json)" == 200 ]; then
+              echo "job query failed"
+              exit 1
+            fi
+            job_state=$(jq .data.job_state job_status.json)
+            job_status=$(jq .data.job_second_state job_status.json)
+
+            if [[ $job_status =~ "pass" ]]; then
+              echo "job successful !"
+              exit 0
+            elif [[ $job_status =~ "fail" ]] ; then
+              echo "job failed or stopped !"
+              exit 1
+            fi
+
+            if [[ $job_state =~ "running" ]]; then
+              time=$(( time + 1))
+            fi
+
+            total_time=$(( total_time + 1 ))
+            sleep 30
+          done
+        shell: bash
+
+  report-status:
+    needs: [check-paths, test-sglang-integration]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const conclusion = context.payload.workflow_run.conclusion;
+            const shouldRun = '${{ needs.check-paths.outputs.should-run }}';
+            const testResult = '${{ needs.test-sglang-integration.result }}';
+
+            let state, description;
+            if (conclusion === 'cancelled') {
+              state = 'failure';
+              description = 'CI cancelled (format/spell check failed)';
+            } else if (conclusion !== 'success') {
+              state = 'failure';
+              description = 'CI ' + conclusion + ', integration test skipped';
+            } else if (shouldRun !== 'true') {
+              state = 'success';
+              description = 'Skipped (no relevant file changes)';
+            } else if (testResult === 'success') {
+              state = 'success';
+              description = 'Integration test passed';
+            } else if (testResult === 'skipped') {
+              state = 'success';
+              description = 'Skipped';
+            } else {
+              state = 'failure';
+              description = `Integration test ${testResult}`;
+            }
+
+            await github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: context.payload.workflow_run.head_sha,
+              state: state,
+              context: 'Integration test / test-sglang-integration',
+              description: description,
+              target_url: `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+            });

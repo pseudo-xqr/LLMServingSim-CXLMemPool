@@ -1,0 +1,201 @@
+--------------------------------------------------------------------------------
+Total simulation time: 0h 1m 2.684s
+--------------------------------------------------------------------------------
+Total requests:                                                     25
+Total clocks (ns):                                                  2547070020
+Total latency (s):                                                  2.547
+Total input tokens:                                                 359017
+Total generated tokens:                                             309
+Request throughput (req/s):                                         9.82
+Average prompt throughput (tok/s):                                  140952.94
+Average generation throughput (tok/s):                              121.32
+Total token throughput (tok/s):                                     141074.25
+Throughput per 0.5 sec: [(28402.0, 6.0), (175242.0, 94.0), (117558.0, 120.0), (281462.0, 180.0), (115370.0, 206.0)]
+--------------------------------------------------------------------------------
+Total requested prompt tokens:                                      359017
+NPU prefix hit prompt tokens:                                       14768
+NPU prefix hit ratio (%):                                           4.11
+CXL prefix hit prompt tokens:                                       0
+CXL prefix hit ratio (%):                                           0.00
+Total prefix hit ratio (%):                                         4.11
+--------------------------------------------------------------------------------
+                                Instance [0]                                
+--------------------------------------------------------------------------------
+------------------------------Time to First Token-------------------------------
+No TTFT data available
+---------------------------TTFT Breakdown (mean, ms)----------------------------
+  P-to-P KV transfer (ms):                                         0.00  (default scheduler)
+--------------------Time per Output Token (excl. 1st token)---------------------
+No TPOT data available
+------------------------------Inter-token Latency-------------------------------
+No ITL data available
+--------------------------------Computation Time---------------------------------
+No computation time data available
+-------------------------------Communication Time--------------------------------
+No communication time data available
+--------------------------------------------------------------------------------
+                                Instance [1]                                
+--------------------------------------------------------------------------------
+------------------------------Time to First Token-------------------------------
+No TTFT data available
+---------------------------TTFT Breakdown (mean, ms)----------------------------
+  P-to-P KV transfer (ms):                                         0.00  (default scheduler)
+--------------------Time per Output Token (excl. 1st token)---------------------
+No TPOT data available
+------------------------------Inter-token Latency-------------------------------
+No ITL data available
+--------------------------------Computation Time---------------------------------
+No computation time data available
+-------------------------------Communication Time--------------------------------
+No communication time data available
+--------------------------------------------------------------------------------
+                                Instance [2]                                
+--------------------------------------------------------------------------------
+------------------------------Time to First Token-------------------------------
+No TTFT data available
+---------------------------TTFT Breakdown (mean, ms)----------------------------
+  P-to-P KV transfer (ms):                                         0.00  (default scheduler)
+--------------------Time per Output Token (excl. 1st token)---------------------
+No TPOT data available
+------------------------------Inter-token Latency-------------------------------
+No ITL data available
+--------------------------------Computation Time---------------------------------
+No computation time data available
+-------------------------------Communication Time--------------------------------
+No communication time data available
+--------------------------------------------------------------------------------
+                                Instance [3]                                
+--------------------------------------------------------------------------------
+------------------------------Time to First Token-------------------------------
+No TTFT data available
+---------------------------TTFT Breakdown (mean, ms)----------------------------
+  P-to-P KV transfer (ms):                                         0.00  (default scheduler)
+--------------------Time per Output Token (excl. 1st token)---------------------
+No TPOT data available
+------------------------------Inter-token Latency-------------------------------
+No ITL data available
+--------------------------------Computation Time---------------------------------
+No computation time data available
+-------------------------------Communication Time--------------------------------
+No communication time data available
+--------------------------------------------------------------------------------
+                                Instance [4]                                
+--------------------------------------------------------------------------------
+------------------------------Time to First Token-------------------------------
+Mean TTFT (ms):                                                     189.50
+Median TTFT (ms):                                                   245.31
+P99 TTFT (ms):                                                      262.15
+---------------------------TTFT Breakdown (mean, ms)----------------------------
+  Queuing delay (ms):                                               20.89
+  P-to-P KV transfer (ms):                                         0.00  (default scheduler)
+  Prefill compute (ms):                                             168.61
+  Mean prefix cache hit (tokens):                                   4632.8
+    NPU cache hit (tokens):                                         0.0
+    Storage cache hit (tokens):                                     4632.8
+--------------------Time per Output Token (excl. 1st token)---------------------
+Mean TPOT (ms):                                                     16.18
+Median TPOT (ms):                                                   14.24
+P99 TPOT (ms):                                                      21.10
+------------------------------Inter-token Latency-------------------------------
+Mean ITL (ms):                                                      13.94
+Median ITL (ms):                                                    12.22
+P99 ITL (ms):                                                       30.77
+--------------------------------Computation Time---------------------------------
+Mean compute time (ms):                                             354.52
+Median compute time (ms):                                           319.08
+P99 compute time (ms):                                              715.53
+-------------------------------Communication Time--------------------------------
+Mean comm time (ms):                                                9.23
+Median comm time (ms):                                              9.26
+P99 comm time (ms):                                                 9.56
+--------------------------------------------------------------------------------
+                                Instance [5]                                
+--------------------------------------------------------------------------------
+------------------------------Time to First Token-------------------------------
+Mean TTFT (ms):                                                     197.70
+Median TTFT (ms):                                                   238.86
+P99 TTFT (ms):                                                      258.63
+---------------------------TTFT Breakdown (mean, ms)----------------------------
+  Queuing delay (ms):                                               52.10
+  P-to-P KV transfer (ms):                                         0.00  (default scheduler)
+  Prefill compute (ms):                                             145.60
+  Mean prefix cache hit (tokens):                                   6015.1
+    NPU cache hit (tokens):                                         0.0
+    Storage cache hit (tokens):                                     6015.1
+--------------------Time per Output Token (excl. 1st token)---------------------
+Mean TPOT (ms):                                                     16.37
+Median TPOT (ms):                                                   15.46
+P99 TPOT (ms):                                                      20.91
+------------------------------Inter-token Latency-------------------------------
+Mean ITL (ms):                                                      14.74
+Median ITL (ms):                                                    15.66
+P99 ITL (ms):                                                       31.10
+--------------------------------Computation Time---------------------------------
+Mean compute time (ms):                                             374.22
+Median compute time (ms):                                           319.30
+P99 compute time (ms):                                              720.33
+-------------------------------Communication Time--------------------------------
+Mean comm time (ms):                                                9.26
+Median comm time (ms):                                              9.23
+P99 comm time (ms):                                                 9.71
+--------------------------------------------------------------------------------
+                                Instance [6]                                
+--------------------------------------------------------------------------------
+------------------------------Time to First Token-------------------------------
+Mean TTFT (ms):                                                     171.81
+Median TTFT (ms):                                                   239.97
+P99 TTFT (ms):                                                      270.86
+---------------------------TTFT Breakdown (mean, ms)----------------------------
+  Queuing delay (ms):                                               0.06
+  P-to-P KV transfer (ms):                                         0.00  (default scheduler)
+  Prefill compute (ms):                                             171.75
+  Mean prefix cache hit (tokens):                                   4684.2
+    NPU cache hit (tokens):                                         0.0
+    Storage cache hit (tokens):                                     4684.2
+--------------------Time per Output Token (excl. 1st token)---------------------
+Mean TPOT (ms):                                                     19.94
+Median TPOT (ms):                                                   18.95
+P99 TPOT (ms):                                                      24.55
+------------------------------Inter-token Latency-------------------------------
+Mean ITL (ms):                                                      17.14
+Median ITL (ms):                                                    15.66
+P99 ITL (ms):                                                       26.00
+--------------------------------Computation Time---------------------------------
+Mean compute time (ms):                                             265.12
+Median compute time (ms):                                           297.16
+P99 compute time (ms):                                              397.44
+-------------------------------Communication Time--------------------------------
+Mean comm time (ms):                                                9.47
+Median comm time (ms):                                              9.24
+P99 comm time (ms):                                                 10.41
+--------------------------------------------------------------------------------
+                                Instance [7]                                
+--------------------------------------------------------------------------------
+------------------------------Time to First Token-------------------------------
+Mean TTFT (ms):                                                     176.11
+Median TTFT (ms):                                                   247.24
+P99 TTFT (ms):                                                      274.92
+---------------------------TTFT Breakdown (mean, ms)----------------------------
+  Queuing delay (ms):                                               0.10
+  P-to-P KV transfer (ms):                                         0.00  (default scheduler)
+  Prefill compute (ms):                                             176.01
+  Mean prefix cache hit (tokens):                                   4819.3
+    NPU cache hit (tokens):                                         2461.3
+    Storage cache hit (tokens):                                     4819.3
+--------------------Time per Output Token (excl. 1st token)---------------------
+Mean TPOT (ms):                                                     17.68
+Median TPOT (ms):                                                   16.91
+P99 TPOT (ms):                                                      20.74
+------------------------------Inter-token Latency-------------------------------
+Mean ITL (ms):                                                      16.50
+Median ITL (ms):                                                    15.66
+P99 ITL (ms):                                                       29.28
+--------------------------------Computation Time---------------------------------
+Mean compute time (ms):                                             306.49
+Median compute time (ms):                                           334.07
+P99 compute time (ms):                                              462.66
+-------------------------------Communication Time--------------------------------
+Mean comm time (ms):                                                9.74
+Median comm time (ms):                                              9.56
+P99 comm time (ms):                                                 10.64
+--------------------------------------------------------------------------------

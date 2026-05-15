@@ -1,0 +1,158 @@
+{
+    "_comment": "Mooncake 4-node disaggregated cluster for large-scale deployment.",
+    "_comment2": "Nodes 0-1: prefill pool (2 instances each, 4×H100 tensor-parallel).",
+    "_comment3": "Nodes 2-3: decode pool (2 instances each, 4×H100 tensor-parallel).",
+    "_comment4": "Inter-node RDMA link: 200 Gbps InfiniBand NDR (= ~25 GB/s per link,",
+    "_comment5": "8 links = 200 GB/s aggregate; here we model the effective per-flow",
+    "_comment6": "bandwidth available to a single KV transfer stream).",
+    "_comment7": "MooncakeMasterService routes each prefill-complete request to whichever",
+    "_comment8": "decode instance has the highest free-memory ratio (FreeRatioFirst),",
+    "_comment9": "providing dynamic load balancing across the decode pool.",
+    "_comment10": "Run with: --scheduling-policy mooncake --cluster-config cluster_config/mooncake_disagg_4node.json",
+    "num_nodes": 4,
+    "link_bw": 100,
+    "link_latency": 1500,
+    "transfer_protocol": "rdma",
+    "nodes": [
+        {
+            "_comment": "Node 0 — Prefill node A",
+            "num_instances": 2,
+            "cpu_mem": {
+                "mem_size": 1024,
+                "mem_bw": 300,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "prefill"
+                },
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "prefill"
+                }
+            ]
+        },
+        {
+            "_comment": "Node 1 — Prefill node B",
+            "num_instances": 2,
+            "cpu_mem": {
+                "mem_size": 1024,
+                "mem_bw": 300,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "prefill"
+                },
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "prefill"
+                }
+            ]
+        },
+        {
+            "_comment": "Node 2 — Decode node A: receives KV from prefill pool via RDMA",
+            "num_instances": 2,
+            "cpu_mem": {
+                "mem_size": 1024,
+                "mem_bw": 300,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "decode"
+                },
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "decode"
+                }
+            ]
+        },
+        {
+            "_comment": "Node 3 — Decode node B: receives KV from prefill pool via RDMA",
+            "num_instances": 2,
+            "cpu_mem": {
+                "mem_size": 1024,
+                "mem_bw": 300,
+                "mem_latency": 0
+            },
+            "instances": [
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "decode"
+                },
+                {
+                    "model_name": "meta-llama/Llama-3.1-70B",
+                    "hardware": "H100",
+                    "npu_mem": {
+                        "mem_size": 80,
+                        "mem_bw": 3350,
+                        "mem_latency": 0
+                    },
+                    "npu_num": 4,
+                    "npu_group": 1,
+                    "pd_type": "decode"
+                }
+            ]
+        }
+    ]
+}

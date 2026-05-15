@@ -1,0 +1,4 @@
+topology: [FullyConnected, FullyConnected]
+npus_count: [1, 12]
+bandwidth: [100.0, 100.0]
+latency: [3000.0, 3000.0]
